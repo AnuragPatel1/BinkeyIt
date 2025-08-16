@@ -27,7 +27,9 @@ const Register = () => {
     }
 
     const validateValue = Object.values(data).every(el => el)
-
+    
+    console.log(data);
+    
     const handleSubmit = async(e) => {
        e.preventDefault()
        if(data.password !== data.confirmPassword){
@@ -39,12 +41,12 @@ const Register = () => {
         const response = await Axios({
           ...SummaryApi.register, data:data
         }) 
-        console.log(response)
-       } catch (error) {
-            console.log(error)
+        toast.success(response.response.data.message)
+      } catch (error) {
+        // console.log(error)
+        toast.error(error.response.data.message)
        }
 
-      //  console.log("Response : ", response);
       
     }
 
